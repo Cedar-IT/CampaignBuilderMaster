@@ -1111,9 +1111,9 @@ namespace PortalApi.Controllers
         private string GenerateEmailCSV(List<dynamic> reportMailcsv)
         {
             StringBuilder csvBuilder = new StringBuilder();
-            // Percentage, co_description and OOS are always present (same order as the WIP campaign);
+            // User1-3, Percentage, co_description and OOS are always present (same order as the WIP campaign);
             // the stored procedure decides the values, and a NULL value is written as an empty cell.
-            csvBuilder.AppendLine("Email,RowNum,LastEmailSentDate,first_name,last_name,Original_Creditor,Account_Num,Fees,Interest,Payments,Outstanding_Balance,principal,Setc_Amunt,Savings,InterestRecal,perc,Our_File,reg_link,group_count,Charged,delinquency_date,Settlement,address,city,state,zip,Itemization_Date,listed_date,Client,Client_num,mode,debtor_status,opertator,debtor_type,contact,validation_date,debtor_Name,debtor_closed,debtor_legal,home_extension,work_extension,cell_extension,other_extension,group_filenumber,debtor_country,Percentage,co_description,OOS,Responsible Party,Score,Summary");
+            csvBuilder.AppendLine("Email,RowNum,LastEmailSentDate,first_name,last_name,Original_Creditor,Account_Num,Fees,Interest,Payments,Outstanding_Balance,principal,Setc_Amunt,Savings,InterestRecal,perc,Our_File,reg_link,group_count,Charged,delinquency_date,Settlement,address,city,state,zip,Itemization_Date,listed_date,Client,Client_num,mode,debtor_status,opertator,debtor_type,contact,validation_date,debtor_Name,debtor_closed,debtor_legal,home_extension,work_extension,cell_extension,other_extension,group_filenumber,debtor_country,User1,User2,User3,Percentage,co_description,OOS,Responsible Party,Score,Summary");
             // Add CSV headers
             //csvBuilder.AppendLine("email,RowNum,first_name,last_name,Original_Creditor,Account_Num,Fees,Interest,Payments,Outstanding_Balance,principal,Setc_Amunt,Savings,perc,Our_File,reg_link,group_count,Charged,Settlement,address1,city,state,zip,Itemization_Date,listed_date,Client,Client_num,mode,debtor_status,opertator,debtor_type,contact,validation_date,debtor_Name,debtor_closed,debtor_legal,home_extension,work_extension,cell_extension,other_extension,group_filenumber,debtor_country");
 
@@ -1171,6 +1171,9 @@ namespace PortalApi.Controllers
                     values.Add(FormatValue(report.other_extension));
                     values.Add(FormatValue(report.group_filenumber));
                     values.Add(FormatValue(report.debtor_country));
+                    values.Add(FormatValue1(report.User1));
+                    values.Add(FormatValue1(report.User2));
+                    values.Add(FormatValue1(report.User3));
                     values.Add(FormatValue1(report.Percentage));
                     values.Add(FormatValue1(report.co_description ?? string.Empty));
                     values.Add(FormatValue1(report.OOS));

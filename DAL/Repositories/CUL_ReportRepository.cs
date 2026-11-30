@@ -1389,6 +1389,9 @@ namespace DAL.Repositories
                                                     q1.OOS = (int)reader["OOS"];
                                                 }
                                                 q1.Percentage = ReadPercentage(reader);
+                                                q1.User1 = ReadOptionalString(reader, "User1");
+                                                q1.User2 = ReadOptionalString(reader, "User2");
+                                                q1.User3 = ReadOptionalString(reader, "User3");
                                                 if (reader["zip"] != DBNull.Value)
                                                 {
                                                     q1.zip = ((string)reader["zip"]).Trim();
@@ -1660,6 +1663,9 @@ namespace DAL.Repositories
                                                     q1.OOS = (int)reader["OOS"];
                                                 }
                                                 q1.Percentage = ReadPercentage(reader);
+                                                q1.User1 = ReadOptionalString(reader, "User1");
+                                                q1.User2 = ReadOptionalString(reader, "User2");
+                                                q1.User3 = ReadOptionalString(reader, "User3");
                                                 if (reader["zip"] != DBNull.Value)
                                                 {
                                                     q1.zip = ((string)reader["zip"]).Trim();
@@ -1926,6 +1932,9 @@ namespace DAL.Repositories
                                                 q2.OOS = (int)reader["OOS"];
                                             }
                                             q2.Percentage = ReadPercentage(reader);
+                                            q2.User1 = ReadOptionalString(reader, "User1");
+                                            q2.User2 = ReadOptionalString(reader, "User2");
+                                            q2.User3 = ReadOptionalString(reader, "User3");
                                             if (reader["zip"] != DBNull.Value)
                                             {
                                                 q2.zip = ((string)reader["zip"]).Trim();
@@ -2901,6 +2910,20 @@ namespace DAL.Repositories
                 if (string.Equals(reader.GetName(i), "Percentage", StringComparison.OrdinalIgnoreCase))
                 {
                     return reader.IsDBNull(i) ? string.Empty : Convert.ToDecimal(reader.GetValue(i)).ToString("0.00");
+                }
+            }
+            return string.Empty;
+        }
+
+        // Reads a text column if the stored procedure returns it; returns "" when the column
+        // is missing or NULL, so the CSV column is always present (used for User1/User2/User3).
+        private static string ReadOptionalString(SqlDataReader reader, string column)
+        {
+            for (int i = 0; i < reader.FieldCount; i++)
+            {
+                if (string.Equals(reader.GetName(i), column, StringComparison.OrdinalIgnoreCase))
+                {
+                    return reader.IsDBNull(i) ? string.Empty : Convert.ToString(reader.GetValue(i)).Trim();
                 }
             }
             return string.Empty;
